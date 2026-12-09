@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ali Chehade</title>
+<meta name="description" content="Ali Chehade, computer science student in Madrid.">
+<style>
+:root{--bg:#f6f5f1;--fg:#16161a;--muted:#62626b;--card:#fff;--line:#e3e1da;--accent:#2d5bff}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1014;--fg:#ececf1;--muted:#9a9aa6;--card:#17181e;--line:#262833;--accent:#7c9bff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:12vh 20px 8vh}
+h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:1.05;margin:0 0 .3em;letter-spacing:-.03em}
+.lead{font-size:1.25rem;color:var(--muted);margin:0 0 2.5rem}
+h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:2.5rem 0 .8rem}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.chips li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.45em 1.1em;font-weight:600}
+a{color:var(--accent)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:.4rem}
+.btn{display:inline-block;padding:.65em 1.3em;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none;font-weight:600}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+footer{margin-top:4rem;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+  <h1>Ali Chehade</h1>
+  <p class="lead">Computer science student in Madrid.</p>
+
+  <h2>Skills</h2>
+  <ul class="chips">
+    <li>Python</li>
+    <li>Java</li>
+    <li>HTML/CSS</li>
+    <li>AI</li>
+  </ul>
+
+  <h2>Contact</h2>
+  <div class="links">
+    <a class="btn primary" href="mailto:chehade.a2027@gmail.com">chehade.a2027@gmail.com</a>
+    <a class="btn" href="/schedule/">Study plan</a>
+  </div>
+
+  <footer>&copy; Ali Chehade</footer>
+</main>
+</body>
+</html>
