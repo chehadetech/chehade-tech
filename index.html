@@ -4,45 +4,286 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ali Chehade</title>
-<meta name="description" content="Ali Chehade, computer science student in Madrid.">
+<meta name="description" content="Ali Chehade, first-year Computer Science student in Madrid.">
 <style>
-:root{--bg:#f6f5f1;--fg:#16161a;--muted:#62626b;--card:#fff;--line:#e3e1da;--accent:#2d5bff}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1014;--fg:#ececf1;--muted:#9a9aa6;--card:#17181e;--line:#262833;--accent:#7c9bff}}
+:root{
+  --desk1:#14161d;--desk2:#07080b;
+  --scr:#0d1117;--bar:#161b22;--line:#21262d;
+  --fg:#c9d1d9;--dim:#6e7681;--green:#7ee787;--amber:#e3b341;--blue:#79c0ff;--pink:#ff7b72;--violet:#d2a8ff;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:720px;margin:0 auto;padding:12vh 20px 8vh}
-h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:1.05;margin:0 0 .3em;letter-spacing:-.03em}
-.lead{font-size:1.25rem;color:var(--muted);margin:0 0 2.5rem}
-h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:2.5rem 0 .8rem}
-.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
-.chips li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.45em 1.1em;font-weight:600}
-a{color:var(--accent)}
-.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:.4rem}
-.btn{display:inline-block;padding:.65em 1.3em;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none;font-weight:600}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-footer{margin-top:4rem;color:var(--muted);font-size:.85rem}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(120% 90% at 50% 0%,var(--desk1),var(--desk2));color:#e8e8ee;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;padding:4vh 16px 6vh;min-height:100vh}
+header{text-align:center;margin-bottom:3vh}
+h1{margin:0;font:700 clamp(1.6rem,4.5vw,2.4rem)/1.1 var(--mono);letter-spacing:-.02em}
+h1 span{color:var(--green)}
+header p{margin:.4em 0 0;color:#9aa0ac;font-size:.95rem}
+
+/* laptop */
+.laptop{width:min(960px,100%);filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.lid{background:linear-gradient(#2b2e36,#1c1e24);border-radius:18px 18px 6px 6px;padding:2.2% 2.2% 2.6%;border:1px solid #3a3d47;position:relative}
+.lid::before{content:"";position:absolute;top:1%;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#0b0c0f;box-shadow:0 0 0 2px #23252c}
+.screen{background:var(--scr);border-radius:6px;overflow:hidden;aspect-ratio:16/10;display:flex;flex-direction:column;position:relative;cursor:pointer;box-shadow:inset 0 0 60px rgba(0,0,0,.5)}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+.base{height:16px;margin:0 -3%;background:linear-gradient(#c9ccd3,#8d9099);border-radius:0 0 18px 18px;position:relative}
+.base::before{content:"";position:absolute;left:50%;top:0;width:18%;height:6px;margin-left:-9%;background:#6f727a;border-radius:0 0 8px 8px}
+
+.titlebar{display:flex;align-items:center;background:var(--bar);border-bottom:1px solid var(--line);font:12px var(--mono);flex:none}
+.dots{display:flex;gap:6px;padding:0 12px}
+.dots i{width:10px;height:10px;border-radius:50%;background:#ff5f57}
+.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none;flex:1}
+.tabs::-webkit-scrollbar{display:none}
+.tab{all:unset;cursor:pointer;padding:9px 14px;color:var(--dim);border-right:1px solid var(--line);white-space:nowrap;font:12px var(--mono)}
+.tab:hover{color:var(--fg)}
+.tab[aria-selected=true]{background:var(--scr);color:var(--fg);box-shadow:inset 0 2px 0 var(--green)}
+.tab:focus-visible{outline:1px solid var(--blue);outline-offset:-2px}
+
+.code{flex:1;overflow:auto;padding:12px 0;font:clamp(10.5px,1.55vw,14.5px)/1.65 var(--mono);color:var(--fg);counter-reset:ln;white-space:pre-wrap;word-break:break-word;scrollbar-width:thin;scrollbar-color:#30363d transparent}
+.l{display:block;padding:0 16px 0 52px;position:relative;min-height:1.65em;text-indent:0}
+.l::before{counter-increment:ln;content:counter(ln);position:absolute;left:0;width:36px;text-align:right;color:#3d444d;user-select:none}
+.c{color:var(--dim);font-style:italic}.s{color:var(--green)}.k{color:var(--pink)}.n{color:var(--amber)}.f{color:var(--violet)}.b{color:var(--blue)}
+.cur{display:inline-block;width:.6em;height:1.15em;background:var(--green);vertical-align:text-bottom;margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.status{display:flex;justify-content:space-between;gap:12px;background:#1f6feb;color:#fff;font:11px var(--mono);padding:4px 12px;flex:none}
+.status span:last-child{opacity:.85}
+
+nav.links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:3.5vh}
+.btn{display:inline-block;padding:.7em 1.3em;border-radius:10px;border:1px solid #2f3340;background:#161820;color:#e8e8ee;text-decoration:none;font:600 .95rem var(--mono);transition:.15s}
+.btn:hover{border-color:var(--green);color:var(--green)}
+.btn.primary{background:var(--green);border-color:var(--green);color:#07120a}
+.btn.primary:hover{background:#9bf0a2;color:#07120a}
+footer{margin-top:3vh;color:#6b7080;font:12px var(--mono);text-align:center}
+.hint{margin-top:1.4vh;color:#6b7080;font:12px var(--mono)}
+@media (max-width:560px){.screen{aspect-ratio:4/5}.lid{padding:3% 3% 3.5%}}
+@media (prefers-reduced-motion:reduce){.cur{animation:none}}
 </style>
 </head>
 <body>
-<main>
-  <h1>Ali Chehade</h1>
-  <p class="lead">Computer science student in Madrid.</p>
+<header>
+  <h1>Ali<span>.</span>Chehade</h1>
+  <p>Computer Science student · Madrid</p>
+</header>
 
-  <h2>Skills</h2>
-  <ul class="chips">
-    <li>Python</li>
-    <li>Java</li>
-    <li>HTML/CSS</li>
-    <li>AI</li>
-  </ul>
-
-  <h2>Contact</h2>
-  <div class="links">
-    <a class="btn primary" href="mailto:chehade.a2027@gmail.com">chehade.a2027@gmail.com</a>
-    <a class="btn" href="/schedule/">Study plan</a>
+<div class="laptop">
+  <div class="lid">
+    <div class="screen" id="screen" aria-label="Code editor typing out Ali's CV">
+      <div class="titlebar">
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="tabs" role="tablist" id="tabs"></div>
+      </div>
+      <div class="code" id="code" aria-live="off"></div>
+      <div class="status"><span>● main</span><span id="stat">Python 3 · UTF-8</span></div>
+    </div>
   </div>
+  <div class="base"></div>
+</div>
 
-  <footer>&copy; Ali Chehade</footer>
+<p class="hint">click a tab to open another file · click the screen to skip the typing</p>
+
+<nav class="links">
+  <a class="btn primary" href="mailto:chehade.a2027@gmail.com">chehade.a2027@gmail.com</a>
+  <a class="btn" href="/schedule/">Study plan →</a>
+</nav>
+<footer>© Ali Chehade · Madrid</footer>
+
+<noscript>
+<main style="max-width:680px;margin:2rem auto;color:#ddd">
+<h2>Ali Chehade</h2>
+<p>First-year Computer Science student at Schiller International University in Madrid, studying in English. Interested in how technology and data can support the UN's work on development and children's rights. Looking for a first internship in research, data and digital projects.</p>
+<p>Skills: Python, Java, HTML/CSS, Excel, Word, PowerPoint, Google Workspace. Languages: English (fluent), Arabic (native), Spanish (beginner).</p>
 </main>
+</noscript>
+
+<script>
+const FILES={
+"about.py":`# about.py
+ali = {
+    "name": "Ali Chehade",
+    "studying": "BSc Computer Science",
+    "university": "Schiller International University",
+    "based_in": "Madrid, Spain",
+    "year": 1,
+    "taught_in": "English",
+}
+
+interested_in = (
+    "how technology and data can support "
+    "the UN's work on development "
+    "and children's rights"
+)
+
+looking_for = (
+    "a first internship in research, data and "
+    "digital projects, while learning how an "
+    "international organization works"
+)
+
+print(ali["name"])  # Ali Chehade`,
+
+"education.py":`# education.py
+education = [
+    {
+        "school": "Schiller International University, Madrid",
+        "degree": "BSc Computer Science",
+        "dates": "Sep 2026 - Jun 2030 (expected)",
+        "first_term": [
+            "Introduction to International Business (GEB1350)",
+            "English Composition (EN113)",
+            "Elementary Spanish I (SP101)",
+            "Financial accounting and ratio analysis",
+        ],
+        "notes": [
+            "Global Citizen Scholarship (50% of tuition)",
+            "Curricular internships under university agreements",
+        ],
+    },
+    {
+        "school": "The British College of Benalmadena",
+        "degree": "Cambridge International AS Level",
+        "year": 2026,
+        "subjects": ["Mathematics", "Physics", "Computer Science"],
+        "also": "Physics (9702) sat in Oct/Nov 2026 series",
+    },
+    {
+        "school": "The British College of Benalmadena",
+        "degree": "Cambridge IGCSE",
+        "years": "2023-2026",
+        "subjects": 9,
+        "spain": "recognized as 4º de ESO (homologacion)",
+    },
+]`,
+
+"skills.py":`# skills.py
+skills = {
+    "programming": ["Python", "Java", "HTML/CSS"],
+    "tools": ["Excel", "Word", "PowerPoint", "Google Workspace"],
+    "analysis": [
+        "financial ratio analysis (university coursework)",
+        "crypto market analysis",
+    ],
+    "other": ["research", "presentations", "teamwork"],
+}
+
+languages = {
+    "English": "fluent",
+    "Arabic": "native",
+    "Spanish": "beginner, studying at university",
+}
+
+interests = ["sports", "technology and AI", "travel", "reading"]`,
+
+"projects.py":`# projects.py
+projects = [
+    "Self-taught Python: own programs, incl. crypto tools",
+    "Team project + essays: Intro to International Business",
+    "Learning Spanish alongside university courses",
+    "Moved from Beirut to Spain: new country, school, language",
+]
+
+for p in projects:
+    print("->", p)`,
+
+"volunteering.py":`# volunteering.py
+volunteering = [
+    {
+        "org": "Lebanese Red Cross",
+        "role": "school volunteer, Lycee National",
+        "where": "Lebanon",
+        "years": "2021 - 2023",
+        "did": ["Trained in first aid"],
+    },
+    {
+        "org": "Community campaigns with the Ministry of Education",
+        "where": "Lebanon (Bchamoun, Houche Rafeca)",
+        "years": "2021 - 2023",
+        "did": [
+            "Vaccination awareness campaigns",
+            "School enrollment campaign for Adduha High School",
+        ],
+    },
+]`,
+
+"contact.py":`# contact.py
+def contact():
+    return {
+        "email": "chehade.a2027@gmail.com",
+        "location": "Madrid, Spain",
+        "study_plan": "chehade.tech/schedule",
+    }
+
+if __name__ == "__main__":
+    print("Let's talk.")
+    print(contact())`
+};
+
+const KW=/^(class|def|return|import|from|for|in|if|print)$/;
+const RX=/(#.*$)|("(?:[^"\\]|\\.)*"?)|(\b\d[\d.]*\b)|(\b[A-Za-z_]\w*\b)/g;
+function tokens(line){
+  const out=[];let last=0,m;RX.lastIndex=0;
+  while((m=RX.exec(line))){
+    if(m.index>last)out.push(['',line.slice(last,m.index)]);
+    let cls='';
+    if(m[1])cls='c';else if(m[2])cls='s';else if(m[3])cls='n';
+    else if(m[4]){const w=m[4];if(KW.test(w))cls='k';else if(w==='True'||w==='False'||w==='None'||w==='__name__'||w==='__main__')cls='n';}
+    out.push([cls,m[0]]);last=RX.lastIndex;
+  }
+  if(last<line.length)out.push(['',line.slice(last)]);
+  return out;
+}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function lineHTML(toks,n){
+  let left=n,h='';
+  for(const [c,t] of toks){
+    if(left<=0)break;
+    const part=t.slice(0,left);left-=part.length;
+    h+=c?`<span class="${c}">${esc(part)}</span>`:esc(part);
+  }
+  return h;
+}
+
+const codeEl=document.getElementById('code'),tabsEl=document.getElementById('tabs'),stat=document.getElementById('stat');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let timer=null,current=null;
+
+function open(name,instant){
+  clearInterval(timer);current=name;
+  [...tabsEl.children].forEach(t=>t.setAttribute('aria-selected',t.dataset.f===name));
+  const lines=FILES[name].split('\n').map(l=>({t:tokens(l),len:l.length}));
+  const total=lines.reduce((a,l)=>a+l.len+1,0);
+  stat.textContent=`Python 3 · UTF-8 · ${lines.length} lines`;
+  let pos=0;
+  function render(){
+    let left=pos,h='';
+    for(let i=0;i<lines.length;i++){
+      const L=lines[i];
+      if(left>=L.len+1){h+=`<div class="l">${lineHTML(L.t,L.len)||'&nbsp;'}</div>`;left-=L.len+1;}
+      else{h+=`<div class="l">${lineHTML(L.t,left)}${pos<total?'<span class="cur"></span>':''}</div>`;break;}
+    }
+    if(pos>=total)h=h.replace(/(<\/div>)$/,'<span class="cur"></span>$1');
+    codeEl.innerHTML=h;
+    codeEl.scrollTop=codeEl.scrollHeight;
+  }
+  if(instant||reduce){pos=total;render();codeEl.scrollTop=0;return;}
+  codeEl.scrollTop=0;
+  timer=setInterval(()=>{
+    pos+=2;
+    // brief pause at line ends for a typewriter rhythm
+    if(pos>=total){pos=total;clearInterval(timer);}
+    render();
+  },16);
+}
+
+Object.keys(FILES).forEach(name=>{
+  const b=document.createElement('button');
+  b.className='tab';b.role='tab';b.dataset.f=name;b.textContent=name;
+  b.onclick=e=>{e.stopPropagation();open(name);};
+  tabsEl.appendChild(b);
+});
+document.getElementById('screen').addEventListener('click',()=>{if(current)open(current,true);});
+open('about.py');
+</script>
 </body>
 </html>
